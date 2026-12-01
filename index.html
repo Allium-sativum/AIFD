@@ -15,10 +15,23 @@
 .entry{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;background:#000;animation:entryOut 1.25s var(--ease) forwards}.entry span{color:var(--gold);font:700 .875rem/1 var(--head);letter-spacing:.34em;text-transform:uppercase;animation:entryText 1.05s var(--ease) both}@keyframes entryText{0%{opacity:0;transform:translateY(12px);letter-spacing:.55em}38%,68%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}@keyframes entryOut{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 .hero,main,footer{position:relative;z-index:2}.hero{isolation:isolate;display:grid;width:100%;height:60vh;min-height:360px;place-items:center;overflow:hidden;background-image:url("hero.png");background-size:cover;background-position:center;background-repeat:no-repeat}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.34)}.hero h1{margin:0;padding:20px;font:650 clamp(4rem,9vw,6rem)/.95 var(--head);letter-spacing:-.055em;text-align:center;text-shadow:0 3px 28px rgba(0,0,0,.72)}
 main{width:min(100%,1200px);margin:auto;padding:80px 32px 0}.panel{position:relative;overflow:hidden;margin:0 0 80px;padding:clamp(26px,4vw,44px);border:1px solid rgba(212,175,55,.76);border-radius:24px;background:var(--panel);box-shadow:0 20px 55px rgba(0,0,0,.54),0 0 28px rgba(212,175,55,.05);backdrop-filter:blur(12px)}.panel:before{content:"";position:absolute;inset:0 auto auto 0;width:90px;height:1px;background:var(--gold);box-shadow:0 0 14px rgba(212,175,55,.7)}.eyebrow{margin:0 0 10px;color:var(--gold);font:700 .75rem/1.2 var(--head);letter-spacing:.2em;text-transform:uppercase}h2{margin:0 0 18px;font:650 1.4rem/1.25 var(--head)}.intro{max-width:67ch;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.assignment{position:relative;display:flex;min-height:64px;align-items:center;justify-content:center;padding:20px 24px;overflow:hidden;border:1px solid var(--gold);border-radius:22px;color:#fff;background:#000;box-shadow:0 7px 18px rgba(0,0,0,.34);font-size:1.05rem;text-align:center;text-decoration:none;text-underline-offset:5px;transition:transform 240ms var(--ease),box-shadow 240ms var(--ease)}.assignment:after{content:"";position:absolute;right:18px;bottom:12px;left:18px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 240ms var(--ease)}.assignment:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.13);text-decoration:underline;text-decoration-color:var(--gold)}.assignment:hover:after{transform:scaleX(1)}.assignment:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(0,0,0,.4)}.assignment:focus-visible,.email:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.assignment{position:relative;display:flex;min-height:64px;align-items:center;justify-content:center;padding:20px 24px;overflow:hidden;border:1px solid var(--gold);border-radius:22px;color:#fff;background:#000;box-shadow:0 7px 18px rgba(0,0,0,.34);font-family:inherit;font-size:1.05rem;line-height:1.4;text-align:center;text-decoration:none;text-underline-offset:5px;cursor:pointer;transition:transform 240ms var(--ease),box-shadow 240ms var(--ease)}.assignment:after{content:"";position:absolute;right:18px;bottom:12px;left:18px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 240ms var(--ease)}.assignment:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.13);text-decoration:underline;text-decoration-color:var(--gold)}.assignment:hover:after{transform:scaleX(1)}.assignment:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(0,0,0,.4)}.assignment:focus-visible,.email:focus-visible,.modal-close:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .js .reveal{opacity:0;filter:blur(7px);transform:translateY(28px) scale(.975);transition:opacity 760ms var(--ease),filter 760ms var(--ease),transform 760ms var(--ease)}.js .reveal.visible{opacity:1;filter:none;transform:none}
 footer{width:min(100%,1200px);margin:auto;padding:0 32px 48px;text-align:center}.rule{height:1px;margin-bottom:30px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.email{color:var(--gold);font-size:.875rem;text-decoration:none;text-underline-offset:4px}.email:hover{text-decoration:underline}
-@media(min-width:768px) and (max-width:1199px){.hero{height:55vh}}@media(max-width:767px){.hero{height:45vh}.hero h1{font-size:clamp(3.35rem,16vw,4.6rem)}main{padding:48px 20px 0}.panel{margin-bottom:48px;padding:26px 20px}.grid{grid-template-columns:1fr;gap:14px}footer{padding:0 20px 34px}}
+
+/* Reading Response Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity 240ms var(--ease),visibility 240ms var(--ease)}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal-card{position:relative;width:min(100%,760px);max-height:85vh;overflow-y:auto;padding:clamp(24px,4vw,42px);border:1px solid var(--gold);border-radius:24px;background:rgba(8,4,6,.96);box-shadow:0 24px 70px rgba(0,0,0,.85),0 0 36px rgba(212,175,55,.14);transform:translateY(14px) scale(.98);transition:transform 260ms var(--ease)}
+.modal-backdrop.open .modal-card{transform:none}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(212,175,55,.35)}
+.modal-title{margin:6px 0 0;font:650 clamp(1.25rem,2.4vw,1.6rem)/1.25 var(--head);color:#fff}
+.modal-close{flex:0 0 auto;width:38px;height:38px;border:1px solid rgba(212,175,55,.7);border-radius:12px;background:#000;color:var(--gold);font:600 1.25rem/1 var(--head);cursor:pointer;display:grid;place-items:center;transition:background 180ms var(--ease),color 180ms var(--ease)}
+.modal-close:hover{background:var(--gold);color:#000}
+.modal-body p{margin:0 0 1.25em;font-size:1.05rem;line-height:1.75;color:#f5f5f5}
+.modal-body p:last-child{margin-bottom:0}
+
+@media(min-width:768px) and (max-width:1199px){.hero{height:55vh}}@media(max-width:767px){.hero{height:45vh}.hero h1{font-size:clamp(3.35rem,16vw,4.6rem)}main{padding:48px 20px 0}.panel{margin-bottom:48px;padding:26px 20px}.grid{grid-template-columns:1fr;gap:14px}footer{padding:0 20px 34px}.modal-backdrop{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.moving-bg{animation:none!important;transform:none}.entry{display:none}.js .reveal{opacity:1;filter:none;transform:none}#platinum-stars{display:none;}}
 </style><script>document.documentElement.classList.add("js")</script>
 </head>
@@ -46,11 +59,56 @@ footer{width:min(100%,1200px);margin:auto;padding:0 32px 48px;text-align:center}
 <a class="assignment" href="cdpt4.html">20. Creative Director Pt. 4: Print Ads</a>
 <a class="assignment" href="creative_director_pt_5_digital_ads.html">21. Creative Director Pt. 5: Digital Ads</a>
 <a class="assignment" href="onepgr.html">22. One Pager</a>
+<button type="button" class="assignment" id="open-reading-23" aria-haspopup="dialog" aria-controls="reading-modal-23">23. Oy, A.I. Reading Response</button>
+<a class="assignment" href="experimental.html">24. experimental pt1</a>
 </nav></section></main>
 <footer><div class="rule" aria-hidden="true"></div><a class="email" href="mailto:brian.lau79@stu-mail.baruch.cuny.edu">brian.lau79@stu-mail.baruch.cuny.edu</a></footer>
 
+<div class="modal-backdrop" id="reading-modal-23" role="dialog" aria-modal="true" aria-labelledby="reading-modal-title" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Assignment 23</p>
+        <h3 class="modal-title" id="reading-modal-title">Oy, A.I. Reading Response</h3>
+      </div>
+      <button type="button" class="modal-close" id="close-reading-23" aria-label="Close reading response">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>I think this reading starts off with an interesting idea. It begins by explaining that AI is just a large collection of information, just like how writing turns into a book, then a library containing multiple books, and finally wikipedia containing large amounts of information. Then Lanier suggests that AI, or technology in general, is more of a religion than a physical creation. To an extent, I somewhat agree with that statement because as AI grows, the more people seem to depend on it. In the beginning, AI was merely a concept for talking to, then it became more &ldquo;human-like&rdquo; and people began to show interest. Soon, AI became more knowledgeable and had more access to features people didn't think it would be possible to have. Currently, people all around the world rely on AI for a wide variety of things - seemingly like an addiction. The relationship between humanity and AI being compared to religion is a very good analogy. Adding on, I would even relate the dependence on AI to be a double edged sword. There can be people who use AI in a healthy manner, and there can also be people who over-rely on its vast knowledge and features. This can negatively impact society as it may create the absence of self thought and passion to discover. In relation to the analogy of religion, the usage of AI could be separated into normal believers and cultists. Practicing religion normally is fine to the common eyes of society, but anything otherwise that would be viewed as improper and heretical.</p>
+      <p>The line &ldquo;... yet there is hardly ever a consideration for how it might be fruitfully applied&rdquo; applies very well in the field of technology. We are so blinded by advancements and success that we fail to realise the potential downfalls until it is too late. So much attention put into the development of AI does indeed result in advancements in technology, but it also depraves technology of the human elements. For example, as humans, we prize ourselves when we create the &ldquo;new&rdquo;, or solve the &ldquo;old,&rdquo; but what if a machine does the same? A machine that we have full control over, yet do not at the same time. If someone achieves the impossible, they would normally be given an award, but if a machine does it, would the credit go towards the machine or the person(s) who invented it. The credit may be given to the inventor(s) but it technically wasn&rsquo;t their direct work that accomplished the action, especially if the machine is as close to replicating self awareness as AI is. The evolution of AI produces endless possibilities to discovery, but it may as well put it to halt as well.</p>
+    </div>
+  </div>
+</div>
+
 <script>
 const items=document.querySelectorAll(".reveal");if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle("visible",entry.isIntersecting)),{threshold:.18});items.forEach(item=>observer.observe(item))}else{items.forEach(item=>item.classList.add("visible"))}
+
+const openReadingBtn = document.getElementById('open-reading-23');
+const readingModal = document.getElementById('reading-modal-23');
+const closeReadingBtn = document.getElementById('close-reading-23');
+
+function openReadingModal() {
+    readingModal.classList.add('open');
+    readingModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeReadingBtn.focus();
+}
+
+function closeReadingModal() {
+    readingModal.classList.remove('open');
+    readingModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    openReadingBtn.focus();
+}
+
+openReadingBtn.addEventListener('click', openReadingModal);
+closeReadingBtn.addEventListener('click', closeReadingModal);
+readingModal.addEventListener('click', (e) => {
+    if (e.target === readingModal) closeReadingModal();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && readingModal.classList.contains('open')) closeReadingModal();
+});
 
 const canvas = document.getElementById('platinum-stars');
 const ctx = canvas.getContext('2d');
